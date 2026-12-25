@@ -1,0 +1,192 @@
+/* Sovereign Card Atelier — Semantic W3C Design Tokens */
+:root {
+  color-scheme: light dark;
+
+  /* App Studio Chrome (Light-Dark Parity) */
+  --app-bg: light-dark(#f2ede3, #0b1310);
+  --app-surface: light-dark(#fcfaf5, #121e19);
+  --app-surface-elevated: light-dark(#f5efe3, #182721);
+  --app-surface-hover: light-dark(#ebe3d2, #21342c);
+  --app-border: light-dark(rgba(143, 103, 32, 0.24), rgba(228, 199, 127, 0.22));
+  --app-border-strong: light-dark(rgba(143, 103, 32, 0.45), rgba(228, 199, 127, 0.48));
+  --app-text: light-dark(#221c18, #f4eee2);
+  --app-text-muted: light-dark(#5b5148, #c4baa8);
+  --app-accent: light-dark(#143629, #e4c77f);
+  --app-accent-ink: light-dark(#faf6ee, #0e2119);
+  --app-crimson: light-dark(#7f1d28, #e4828d);
+  --app-gold: light-dark(#8f6720, #e4c77f);
+  --app-gold-soft: light-dark(#c59b45, #c59b45);
+  --app-success: light-dark(#1b5e3a, #79d29c);
+  --app-warn: light-dark(#8f5414, #f0b86e);
+  --app-danger: light-dark(#9f1f2b, #f08993);
+
+  /* Typography Stacks (Zero external CDN dependency) */
+  --font-ui: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display-heritage: 'Didot', 'Bodoni 72', 'Playfair Display', Georgia, serif;
+  --font-script-heritage: 'Snell Roundhand', 'Brush Script MT', 'Apple Chancery', cursive;
+  --font-body-heritage: 'Baskerville', 'Palatino', Georgia, serif;
+  --font-display-modern: 'Bodoni 72', 'Didot', Georgia, serif;
+  --font-display-clean: 'Optima', 'Avenir Next', Georgia, sans-serif;
+
+  /* Active Card Tokens (Default: Ivory Cotton Edition) */
+  --card-paper: #f8f4ea;
+  --card-paper-warm: #f1ead9;
+  --card-primary: #143629;
+  --card-accent: #7f1d28;
+  --card-gold-deep: #8f6720;
+  --card-gold-foil: #c59b45;
+  --card-gold-bright: #e4c77f;
+  --card-ink: #221c18;
+  --card-ink-soft: #4e453e;
+  --card-ink-muted: #655b52;
+  --card-pass-bg: #143629;
+  --card-pass-text: #f8f4ea;
+  --card-pass-sub: #efe7d4;
+  --card-medallion-fill: rgba(248, 244, 234, 0.62);
+  --card-shadow: 0 24px 60px rgba(14, 22, 18, 0.22), 0 6px 18px rgba(14, 22, 18, 0.10);
+
+  /* Active Card Font Bindings */
+  --card-font-display: var(--font-display-heritage);
+  --card-font-script: var(--font-script-heritage);
+  --card-font-body: var(--font-body-heritage);
+  --card-font-caps: var(--font-ui);
+
+  /* 8pt Spatial Rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+html[data-studio-theme="light"] { color-scheme: light; }
+html[data-studio-theme="dark"] { color-scheme: dark; }
+
+/* Card Stock Palettes (applied via data-edition on card wrapper) */
+[data-edition="ivory"] {
+  --card-paper: #f8f4ea;
+  --card-paper-warm: #f1ead9;
+  --card-primary: #143629;
+  --card-accent: #7f1d28;
+  --card-gold-deep: #8f6720;
+  --card-gold-foil: #c59b45;
+  --card-gold-bright: #e4c77f;
+  --card-ink: #221c18;
+  --card-ink-soft: #4e453e;
+  --card-ink-muted: #655b52;
+  --card-pass-bg: #143629;
+  --card-pass-text: #f8f4ea;
+  --card-pass-sub: #efe7d4;
+  --card-medallion-fill: rgba(248, 244, 234, 0.64);
+}
+
+[data-edition="velvet"] {
+  --card-paper: #102820;
+  --card-paper-warm: #16352b;
+  --card-primary: #efe3c6;
+  --card-accent: #e7b96a;
+  --card-gold-deep: #e4c77f;
+  --card-gold-foil: #c59b45;
+  --card-gold-bright: #f2d996;
+  --card-ink: #f4eee1;
+  --card-ink-soft: #dfd5c2;
+  --card-ink-muted: #c2b7a3;
+  --card-pass-bg: #0a1b15;
+  --card-pass-text: #f8f4ea;
+  --card-pass-sub: #e6decb;
+  --card-medallion-fill: rgba(16, 40, 32, 0.74);
+}
+
+[data-edition="burgundy"] {
+  --card-paper: #4c111b;
+  --card-paper-warm: #5f1824;
+  --card-primary: #f8efe0;
+  --card-accent: #e9c77f;
+  --card-gold-deep: #eccf8b;
+  --card-gold-foil: #d3ad5b;
+  --card-gold-bright: #f7e1ab;
+  --card-ink: #faf2e6;
+  --card-ink-soft: #ebd9cb;
+  --card-ink-muted: #d5bcc0;
+  --card-pass-bg: #2f0910;
+  --card-pass-text: #faf2e6;
+  --card-pass-sub: #eedfd7;
+  --card-medallion-fill: rgba(76, 17, 27, 0.74);
+}
+
+[data-edition="porcelain"] {
+  --card-paper: #f6f8fa;
+  --card-paper-warm: #eaeff4;
+  --card-primary: #172b40;
+  --card-accent: #9b5a28;
+  --card-gold-deep: #7f5722;
+  --card-gold-foil: #b78548;
+  --card-gold-bright: #e3ba82;
+  --card-ink: #1a232e;
+  --card-ink-soft: #435060;
+  --card-ink-muted: #5a6878;
+  --card-pass-bg: #172b40;
+  --card-pass-text: #f6f8fa;
+  --card-pass-sub: #dce4ee;
+  --card-medallion-fill: rgba(246, 248, 250, 0.70);
+}
+
+[data-edition="champagne"] {
+  --card-paper: #f2e8d5;
+  --card-paper-warm: #e8dcc4;
+  --card-primary: #2d1f16;
+  --card-accent: #8c3728;
+  --card-gold-deep: #7e571e;
+  --card-gold-foil: #b4853b;
+  --card-gold-bright: #e8c788;
+  --card-ink: #271b13;
+  --card-ink-soft: #4d3a2c;
+  --card-ink-muted: #695443;
+  --card-pass-bg: #2d1f16;
+  --card-pass-text: #f5ecdc;
+  --card-pass-sub: #e6d7be;
+  --card-medallion-fill: rgba(242, 232, 213, 0.72);
+}
+
+[data-edition="midnight"] {
+  --card-paper: #13161d;
+  --card-paper-warm: #1c212b;
+  --card-primary: #f2ecdf;
+  --card-accent: #dfb96f;
+  --card-gold-deep: #e2c588;
+  --card-gold-foil: #c7a45e;
+  --card-gold-bright: #f2dcab;
+  --card-ink: #f3efe6;
+  --card-ink-soft: #d5cfc3;
+  --card-ink-muted: #aeb3be;
+  --card-pass-bg: #0b0d12;
+  --card-pass-text: #f3efe6;
+  --card-pass-sub: #d7d2c6;
+  --card-medallion-fill: rgba(19, 22, 29, 0.76);
+}
+
+/* Typography Pairings (applied via data-font-pair) */
+[data-font-pair="heritage"] {
+  --card-font-display: var(--font-display-heritage);
+  --card-font-script: var(--font-script-heritage);
+  --card-font-body: var(--font-body-heritage);
+}
+[data-font-pair="modern"] {
+  --card-font-display: var(--font-display-modern);
+  --card-font-script: var(--font-display-modern);
+  --card-font-body: var(--font-ui);
+}
+[data-font-pair="literary"] {
+  --card-font-display: Georgia, serif;
+  --card-font-script: 'Palatino', Georgia, serif;
+  --card-font-body: 'Palatino', Georgia, serif;
+}
+[data-font-pair="clean"] {
+  --card-font-display: var(--font-display-clean);
+  --card-font-script: var(--font-script-heritage);
+  --card-font-body: var(--font-body-heritage);
+}

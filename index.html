@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-studio-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sovereign Card Atelier — Design, Share &amp; Shop Luxury Greeting Cards</title>
+<meta name="description" content="Design luxury printable greeting cards with your own Gemini API key and 6-step Wizard, starting with Mom's 2026 $150 Christmas Casino Card, then publish to the Card Shop."/>
+<meta property="og:title" content="Sovereign Card Atelier — Custom Greeting Card Wizard &amp; Shop"/>
+<meta property="og:description" content="Design bespoke greeting cards with your Gemini API key, fold &amp; print at home, or publish &amp; shop community creations."/>
+<meta property="og:image" content="./assets/social-preview.png"/>
+<link rel="stylesheet" href="./styles/tokens.css"/>
+<link rel="stylesheet" href="./styles/app.css"/>
+</head>
+<body>
+<a class="skip-link" href="#app-view-root">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-group" href="#showcase" data-nav-route="showcase">
+      <span class="brand-crest" aria-hidden="true">A</span>
+      <div>
+        <h1 class="brand-title">Sovereign Card Atelier</h1>
+        <p class="brand-sub">Luxury Greeting Card Studio &middot; BYOK Gemini Designer &middot; Card Shop</p>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button type="button" class="nav-pill is-active" data-nav-route="showcase">Mom&rsquo;s Card</button>
+      <button type="button" class="nav-pill" data-nav-route="wizard">Design Wizard</button>
+      <button type="button" class="nav-pill" data-nav-route="shop">Card Shop</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" id="btn-open-key-vault">
+        <span class="key-dot" id="header-key-dot" aria-hidden="true"></span>
+        <span id="header-key-label">API Key</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btn-open-cart" aria-label="Open shopping bag">
+        Bag <span class="count-chip" id="header-cart-count">0</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btn-theme-toggle" aria-pressed="false">Dark Mode</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-header-print">Print Card</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-shell" id="app-view-root" tabindex="-1">
+  <noscript>
+    <div class="panel-card">Please enable JavaScript to open the interactive 3D Card Studio, 6-Step Gemini Design Wizard, and Card Shop.</div>
+  </noscript>
+</main>
+
+<!-- API KEY VAULT MODAL -->
+<div class="modal-backdrop" id="api-key-modal" hidden>
+  <div class="modal-box" style="width:min(560px,100%);" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="modal-head">
+      <h2 id="key-modal-title">Bring Your Own Gemini API Key</h2>
+      <button type="button" class="btn btn-sm" id="btn-close-key-modal">Close</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--app-text-muted);margin:0 0 14px;">
+      Your API key stays strictly inside your own browser (never sent to any third-party server or committed to GitHub). Paste a Google AI Studio Gemini key to unlock custom AI copywriting &amp; Nano Banana artwork inside Step 3 of the Design Wizard.
+    </p>
+    <div class="field">
+      <label for="modal-api-key">Gemini API Key</label>
+      <input class="input" id="modal-api-key" type="password" placeholder="AIza..." autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label for="modal-proxy-url">Optional Custom CORS Proxy URL (Advanced)</label>
+      <input class="input" id="modal-proxy-url" type="url" placeholder="Leave blank for direct generativelanguage.googleapis.com"/>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:16px;cursor:pointer;">
+      <input type="checkbox" id="modal-remember-key"/>
+      Remember key on this browser (localStorage); unchecked keeps key in sessionStorage only
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-primary" id="modal-key-test">Test Key &amp; Verify</button>
+      <button type="button" class="btn" id="modal-key-save">Save &amp; Close</button>
+      <button type="button" class="btn btn-crimson" id="modal-key-clear">Clear Key</button>
+    </div>
+    <div id="modal-key-status"></div>
+  </div>
+</div>
+
+<!-- SHOP CARD QUICK-VIEW 3D MODAL -->
+<div class="modal-backdrop" id="shop-quickview-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="shop-quickview-title">
+    <div class="modal-head">
+      <h2 id="shop-quickview-title">Card Preview</h2>
+      <button type="button" class="btn btn-sm" id="btn-close-qv">Close</button>
+    </div>
+    <div id="shop-quickview-body"></div>
+  </div>
+</div>
+
+<!-- SHOPPING BAG DRAWER -->
+<aside class="drawer-panel" id="cart-drawer" hidden aria-label="Shopping Bag">
+  <div class="modal-head" style="margin-bottom:6px;">
+    <h2>Shopping Bag</h2>
+    <button type="button" class="btn btn-sm" id="btn-close-cart">Close</button>
+  </div>
+  <div id="cart-drawer-body"></div>
+</aside>
+
+<!-- PRINT-ONLY 2-PAGE US LETTER HALF-FOLD IMPOSITION -->
+<div class="print-only-sheets" id="print-only-sheets" aria-hidden="true">
+  <div class="print-sheet" id="print-page-1"></div>
+  <div class="print-sheet" id="print-page-2"></div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "sovereign-card-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test_unit_logic.mjs",
+    "e2e": "python3.11 tests/e2e_playwright_suite.py"
+  }
+}
